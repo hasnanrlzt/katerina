@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+@theme {
+  /* Custom Colors */
+  --color-color1: #F97316;
+  --color-color2: #4722F5;
+  --color-color3: #0EA52F;
+  --color-color4: #08041A;
+  --color-color5: #FFBF32;
+
+  --color-gray1: #D1D0D5;
+  --color-gray2: #6C6D6F;
+  --color-gray3: #F4F5F7;
+  --color-gray4: #B9BBBE;
+
+  /* Font */
+  --font-sans: "Poppins", sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
