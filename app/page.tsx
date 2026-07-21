@@ -1,9 +1,9 @@
+import Image from "next/image";
 import LogoKaterina from "@/assets/images/logo-katerina.svg";
 import FlagID from "@/assets/images/flag-id.svg";
 import Slider from "@/components/Slider";
 import Categories from "@/components/Categories";
 import Packages from "@/components/Packages";
-import Image from "next/image";
 
 
 

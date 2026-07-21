@@ -1,9 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Silences the Turbopack warning/error
-  turbopack: {},
-
+  turbopack: {
+  rules: {
+    "*.svg": {
+      loaders: ["@svgr/webpack"],
+      as: "*.js",
+    },
+  },
+},
   images: {
     remotePatterns: [
       {
