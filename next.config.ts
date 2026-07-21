@@ -1,8 +1,9 @@
 import type { NextConfig } from "next";
-import { hostname } from "os";
-import { config } from "process";
 
 const nextConfig: NextConfig = {
+  // Silences the Turbopack warning/error
+  turbopack: {},
+
   images: {
     remotePatterns: [
       {
