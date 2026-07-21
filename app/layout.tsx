@@ -17,12 +17,21 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
+  modal,
 }: Readonly<{
   children: React.ReactNode;
+  modal: React.ReactNode;
 }>) {
   return (
     <html lang="en" className={poppins.className}>
-      <body>{children}</body>
+      <body>
+        <main
+      className="container max-w-sm mx-auto flex flex-col gap-y-5 relative pt-16"
+    >
+        {children}
+        </main>
+        {modal}
+      </body>
     </html>
   );
 }
