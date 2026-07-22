@@ -8,7 +8,7 @@ export async function getPackages() {
 
     try {
         const res = await fetch(
-            `${host}/api/catering-packages`,
+            `${host}/api/catering-package`,
             {
                 method: "GET",
                 cache: "no-store",

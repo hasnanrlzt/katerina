@@ -28,7 +28,7 @@ export default function Slider({
 
     return (
         <Swiper 
-        loop={true} 
+        loop={false} 
         slidesPerView="auto" 
         spaceBetween={spaceBetween} 
         modules={modules} 

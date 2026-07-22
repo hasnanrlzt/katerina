@@ -4,6 +4,7 @@ import FlagID from "@/assets/images/flag-id.svg";
 import Slider from "@/components/Slider";
 import Categories from "@/components/Categories";
 import Packages from "@/components/Packages";
+import Testimonials from "@/components/Testimonials";
 
 
 
@@ -40,6 +41,7 @@ export default function Home() {
                 src="/images/slide1.png"
                 alt="slide sale 1"
                 sizes="(max-width: 768px) 100vw"
+                priority
               />
             </figure>
             <div
@@ -84,6 +86,16 @@ export default function Home() {
         <h2 className="font-semibold mb-4 px-4"> Most People Choice</h2>
         <Packages show="popular"/>
       </section>
+
+      <section className="relative">
+        <h2 className="font-semibold mb-4 px-4"> Most People Choice</h2>
+        <Testimonials/>
+      </section>
+
+      <section className="relative">
+        <h2 className="font-semibold mb-4 px-4">Fresh From Kitchen</h2>
+        <Packages show="newest"/>
+        </section>
     </>
   );
 }
