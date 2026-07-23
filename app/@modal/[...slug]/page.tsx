@@ -5,7 +5,7 @@ import {
   TModalRegistered,
 } from "@/components/Modal";
 
-type Props = {
+type Request = {
   searchParams: Promise<{
     modal?: TModalRegistered;
     "modal-pos"?: TModalPosRegistered;
@@ -13,7 +13,7 @@ type Props = {
   }>;
 };
 
-export default async function Page({ searchParams }: Props) {
+export default async function Page({ searchParams }: Request) {
   const params = await searchParams;
 
   if (!params.modal) {

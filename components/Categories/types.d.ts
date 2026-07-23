@@ -1,3 +1,4 @@
+import { TPackage } from "../Packages/types";
 
 export type TCategory = {
     "id": number,
@@ -7,5 +8,6 @@ export type TCategory = {
     "delete_at": string | null;
     "create_at": string;
     "update_at": string;
-    "catering_package": [];
+    "catering_packages": TPackage[];
+    "catering_packages_count": number;
 }
