@@ -1,17 +1,11 @@
 export async function getAllCategories() {
-    console.log("HOST_API:", process.env.HOST_API);
-
     try {
         const url = `${process.env.HOST_API}/api/categories`;
-
-        console.log("FETCH URL:", url);
 
         const res = await fetch(url, {
             method: "GET",
             cache: "no-store",
         });
-
-        console.log("STATUS:", res.status);
 
         if (!res.ok) {
             const errorText = await res.text();

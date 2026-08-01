@@ -3,8 +3,6 @@ import Image from "next/image";
 import { getAllCategories } from "./actions";
 import { TCategory } from "./types";
 
-type Props = {};
-
 function ContentCategory({ data }: { data: TCategory }) {
   return (
     <div className="relative flex flex-col items-center gap-y-2">
@@ -28,7 +26,7 @@ function ContentCategory({ data }: { data: TCategory }) {
   );
 }
 
-export default async function Categories({ }: Props) {
+export default async function Categories() {
   const data: TCategory[] = await getAllCategories();
   return (
     <section className="px-4">

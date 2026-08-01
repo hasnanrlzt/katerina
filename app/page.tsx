@@ -6,7 +6,7 @@ import Categories from "@/components/Categories";
 import Packages from "@/components/Packages";
 import Testimonials from "@/components/Testimonials";
 
-
+export const dynamic = "force-dynamic";
 
 export default function Home() {
   return (
