@@ -20,16 +20,41 @@ function ContentCategory({ data }: { data: TCategory }) {
 
       <span>{data.name}</span>
 
-      <Link
+      {/* <Link
         href={`/categories/${data.slug}`}
         className="absolute inset-0"
-      />
+      /> */}
+      <Link
+  href={`/categories/${data.slug}`}
+  className="absolute inset-0"
+/>
     </div>
   );
 }
 
-export default async function Categories({ }: Props) {
-  const data: TCategory[] = await getAllCategories();
+// export default async function Categories({ }: Props) {
+//  const { data } = await getAllCategories();
+//   return (
+//     <section className="px-4">
+//       <h2 className="mb-4 font-semibold">
+//         Browse Category
+//       </h2>
+
+//       <div className="grid grid-cols-4 gap-4">
+//         {data.map((category) => (
+//           <ContentCategory
+//             key={category.id}
+//             data={category}
+//           />
+//         ))}
+//       </div>
+//     </section>
+//   );
+// }
+
+export default async function Categories({}: Props) {
+  const { data } = await getAllCategories();
+
   return (
     <section className="px-4">
       <h2 className="mb-4 font-semibold">

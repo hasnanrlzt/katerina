@@ -1,63 +1,147 @@
-export async function getAllCategories() {
+import { redirect } from "next/navigation";
+import { TCategory } from "./types";
+
+// export async function getAllCategories() {
+//     console.log("HOST_API:", process.env.HOST_API);
+
+//     try {
+//         const url = `${process.env.HOST_API}/api/categories`;
+
+//         console.log("FETCH URL:", url);
+
+//         const res = await fetch(url, {
+//             method: "GET",
+//             cache: "no-store",
+//         });
+
+//         console.log("STATUS:", res.status);
+
+//         if (!res.ok) {
+//             const errorText = await res.text();
+//             console.error("API ERROR RESPONSE:", errorText);
+//             return {
+//                 data: [],
+//                 message: "Failed to fetch categories",
+//             };
+//         }
+
+//         const result = await res.json();
+
+//         console.log("CATEGORY RESPONSE:", result);
+
+//         return {
+//             data: result.data ?? [],
+//             message: "",
+//         };
+
+//     } catch (error) {
+//         console.error("FETCH ERROR:", error);
+
+//         return {
+//             data: [],
+//             message: "Server error",
+//         };
+//     }
+// }
+
+export async function getAllCategories(): Promise<{
+    data: TCategory[];
+    message: string;
+}> {
     console.log("HOST_API:", process.env.HOST_API);
 
     try {
         const url = `${process.env.HOST_API}/api/categories`;
 
-        console.log("FETCH URL:", url);
-
         const res = await fetch(url, {
             method: "GET",
             cache: "no-store",
         });
 
-        console.log("STATUS:", res.status);
-
         if (!res.ok) {
-            const errorText = await res.text();
-            console.error("API ERROR RESPONSE:", errorText);
-            return [];
+            return {
+                data: [],
+                message: "Failed to fetch categories",
+            };
         }
 
         const result = await res.json();
 
-        return result.data ?? [];
+        return {
+            data: result.data ?? [],
+            message: "",
+        };
 
     } catch (error) {
         console.error("FETCH ERROR:", error);
-        return [];
+
+        return {
+            data: [],
+            message: "Server error",
+        };
     }
 }
 
-export async function getCategoryDetails(categorySlug : string) {
-    console.log("HOST_API:", process.env.HOST_API);
-
+export async function getCategoryDetails(categorySlug: string) {
     try {
         const url = `${process.env.HOST_API}/api/category/${categorySlug}`;
 
-        console.log("FETCH URL:", url);
-
         const res = await fetch(url, {
-            method: "GET",
             cache: "no-store",
         });
 
+        console.log("FETCH URL:", url);
         console.log("STATUS:", res.status);
 
         if (!res.ok) {
-            const errorText = await res.text();
-            console.error("API ERROR RESPONSE:", errorText);
-            return [];
+            return {
+                data: null,
+                message: "Category not found",
+            };
         }
 
         const result = await res.json();
 
-        return result.data ?? [];
+        console.log("CATEGORY RESPONSE:", result);
+
+        return {
+            data: result.data ?? null,
+            message: "",
+        };
 
     } catch (error) {
-        console.error("FETCH ERROR:", error);
-        return [];
+        console.error(error);
+
+        return {
+            data: null,
+            message: "Server error",
+        };
     }
 }
 
+export async function navigateFilterCategories(
+    prevState: any,
+    formData: FormData
+) {
+    const category = formData.get("category") as string;
+    const city = formData.get("city") as string;
 
+    if (!category) {
+        return {
+            message: "Choose Category",
+            field: "category",
+        };
+    }
+
+    if (!city) {
+        return {
+            message: "Choose City",
+            field: "city",
+        };
+    }
+
+    console.log("CATEGORY:", category);
+    console.log("CITY:", city);
+
+    redirect(`/categories/${category}?citySlug=${city}`);
+}

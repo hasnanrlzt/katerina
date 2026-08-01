@@ -20,8 +20,15 @@ export default async function PageCategoryDetails({
 }) {
   const { categorySlug } = await params;
 
-  const data: TCategory =
-    await getCategoryDetails(categorySlug);
+  const { data } = await getCategoryDetails(categorySlug);
+
+  if (!data) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        Category not found
+      </div>
+    );
+  }
 
   console.log("CATEGORY:", data);
 
@@ -64,18 +71,22 @@ export default async function PageCategoryDetails({
 
       <section className="relative">
         <h2 className="font-semibold mb-4 px-4">Most People Love It</h2>
-        <ContentPopular data={data.catering_packages.filter((item) => item.is_popular == 1 )}/>
+        <ContentPopular
+          data={data.catering_packages.filter(
+            (item: any) => item.is_popular == 1
+          )}
+        />
       </section>
 
       <section className="relative">
         <h2 className="font-semibold mb-4 px-4">Fresh From Kitchen</h2>
-        <ContentNewest data={data.catering_packages}/>
+        <ContentNewest data={data.catering_packages} />
       </section>
 
       <div className="sticky bottom-4 mt-36 px-4 z-50 flex justify-center">
         <OpenModal queries={{ categorySlug: (await params).categorySlug }} modal="filter-category"
-        modalPosition="bottom" className="bg-white border border-gray1 shadow-[0px_12px_30px_0px_#07041517] px-3 py-2 font-semibold text-sm rounded-full">
-            See Filters
+          modalPosition="bottom" className="bg-white border border-gray1 shadow-[0px_12px_30px_0px_#07041517] px-3 py-2 font-semibold text-sm rounded-full">
+          See Filters
         </OpenModal>
       </div>
     </>
