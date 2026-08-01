@@ -1,0 +1,132 @@
+name: CI/CD
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: katerina-fe-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  ci:
+    name: Lint and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        env:
+          HOST_API: http://127.0.0.1:3003
+          NEXT_PUBLIC_HOST_API: http://127.0.0.1:3003
+        run: npm run build
+
+  deploy:
+    name: Deploy to production
+    needs: ci
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+
+    steps:
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.VPS_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          test -n "$SSH_PRIVATE_KEY"
+          test -n "$SSH_KNOWN_HOSTS"
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$HOME/.ssh/katerina_fe"
+          chmod 600 "$HOME/.ssh/katerina_fe"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+
+      - name: Deploy and restart PM2
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_PORT: ${{ secrets.VPS_PORT }}
+        run: |
+          test -n "$VPS_HOST"
+          test -n "$VPS_USER"
+          deploy_port="${VPS_PORT:-22}"
+
+          ssh \
+            -i "$HOME/.ssh/katerina_fe" \
+            -p "$deploy_port" \
+            -o BatchMode=yes \
+            -o ConnectTimeout=10 \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            "$VPS_USER@$VPS_HOST" <<'REMOTE'
+          set -Eeuo pipefail
+
+          cd /home/ubuntu/hasna/katerina-fe
+
+          export NVM_DIR="$HOME/.nvm"
+          if [ -s "$NVM_DIR/nvm.sh" ]; then
+            set +u
+            . "$NVM_DIR/nvm.sh"
+            set -u
+          fi
+
+          nvm use 24
+          git fetch origin main
+          git checkout main
+          git pull --ff-only origin main
+          npm ci --include=dev
+          npm run build
+
+          if pm2 describe katerina-fe >/dev/null 2>&1; then
+            pm2 restart katerina-fe --update-env
+          else
+            pm2 start npm \
+              --name katerina-fe \
+              --cwd /home/ubuntu/hasna/katerina-fe \
+              -- start
+          fi
+
+          app_port="$(./node_modules/.bin/dotenv -e .env -- node -e 'process.stdout.write(process.env.PORT || "3000")')"
+          curl \
+            --fail \
+            --silent \
+            --show-error \
+            --retry 5 \
+            --retry-all-errors \
+            --retry-delay 2 \
+            --max-time 15 \
+            "http://127.0.0.1:$app_port/" >/dev/null
+
+          pm2 save
+          pm2 status katerina-fe
+          REMOTE

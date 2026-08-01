@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "dotenv -e .env -- next dev",
+    "lint": "eslint .",
     "build": "next build --webpack",
     "start": "dotenv -e .env -- next start"
   },
