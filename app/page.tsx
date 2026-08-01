@@ -16,7 +16,7 @@ export default function Home() {
           <span className="text-color1">
             <LogoKaterina />
           </span>
-          <span className="font-bold text-2xl">Katerina</span>
+          <span className="font-bold text-2xl">Katerinul</span>
         </span>
         <span className="relative">
           <button
