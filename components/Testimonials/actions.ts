@@ -1,49 +1,28 @@
-// export async function getTestimonials() {
-//     const host = process.env.HOST_API;
+import { TTestimonial } from "./types";
 
-//     if (!host) {
-//         console.error("HOST_API belum diatur");
-//         return [];
-//     }
+export async function getTestimonials(): Promise<TTestimonial[]> {
+  const host = process.env.HOST_API;
 
-//     try {
-//         const res = await fetch(
-//             `${host}/api/testimonials`,
-//             {
-//                 method: "GET",
-//                 cache: "no-store",
-//             }
-//         );
-
-//         if (!res.ok) {
-//             console.error(
-//                 "API Error:",
-//                 res.status
-//             );
-//             return [];
-//         }
-
-//         const result = await res.json();
-
-//         return result.data ?? [];
-
-//     } catch (error) {
-//         console.error("Fetch error:", error);
-//         return [];
-//     }
-// }
-
-export async function getTestimonials() {
-  const res = await fetch(
-    `${process.env.NEXT_PUBLIC_HOST_API}/api/testimonials`,
-    {
-      cache: "no-store",
-    }
-  );
-
-  if (!res.ok) {
-    throw new Error("Failed to fetch testimonials");
+  if (!host) {
+    console.error("HOST_API belum diatur");
+    return [];
   }
 
-  return res.json();
+  try {
+    const res = await fetch(`${host}/api/testimonials`, {
+      method: "GET",
+      cache: "no-store",
+    });
+
+    if (!res.ok) {
+      console.error("Testimonials API error:", res.status);
+      return [];
+    }
+
+    const result = await res.json();
+    return result.data ?? [];
+  } catch (error) {
+    console.error("Testimonials fetch error:", error);
+    return [];
+  }
 }

@@ -7,7 +7,7 @@ import Packages from "@/components/Packages";
 import Testimonials from "@/components/Testimonials";
 import ButtomBar from "@/components/ButtomBar";
 
-
+export const dynamic = "force-dynamic";
 
 export default function Home() {
   return (
@@ -17,7 +17,7 @@ export default function Home() {
           <span className="text-color1">
             <LogoKaterina />
           </span>
-          <span className="font-bold text-2xl">Katerina</span>
+          <span className="font-bold text-2xl">Katerinul</span>
         </span>
         <span className="relative">
           <button

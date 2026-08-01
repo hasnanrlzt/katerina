@@ -1,11 +1,5 @@
 import type { Metadata } from "next";
-import { Poppins} from "next/font/google";
 import "./globals.css";
-
-const poppins = Poppins({
-  weight: ['400', '600', '700' ],
-  subsets: ['latin']
-})
 
 export const metadata: Metadata = {
   title: {
@@ -23,7 +17,7 @@ export default function RootLayout({
   modal: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={poppins.className}>
+    <html lang="en">
       <body>
         <main
       className="container max-w-sm mx-auto flex flex-col gap-y-5 relative"

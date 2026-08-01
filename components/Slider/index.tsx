@@ -21,10 +21,9 @@ export default function Slider({
     swiperClassName,
     hasPagination,
 }: Props) {
-        let modules = [Navigation, A11y];
-        if(!!hasPagination){
-            modules.push(Pagination)
-        }
+    const modules = hasPagination
+        ? [Navigation, A11y, Pagination]
+        : [Navigation, A11y];
 
     return (
         <Swiper 
@@ -40,9 +39,9 @@ export default function Slider({
             } : undefined
         }
         >
-            {Children.toArray(children).map((slide: any) => {
+            {Children.toArray(children).map((slide, index) => {
                 return (
-                <SwiperSlide className={swiperSlideClassName} key={slide.key}>
+                <SwiperSlide className={swiperSlideClassName} key={index}>
                 {slide}
             </SwiperSlide>
             )

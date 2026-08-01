@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Image from "next/image";
 import { getTestimonials } from "./actions";
 import { TTestimonial } from "./types";
@@ -59,15 +58,10 @@ export function WrapperTestimonial({data}: {data: TTestimonial[]}){
 }
 
 export default async function Testimonials() {
-  const response = await getTestimonials();
-  const data: TTestimonial[] = response?.data ?? [];
+  const data = await getTestimonials();
 
   if (data.length === 0) {
     return <>Data not found</>;
   }
   return <WrapperTestimonial data={data}/>
-
-  return (
-    null
-  );
 }
