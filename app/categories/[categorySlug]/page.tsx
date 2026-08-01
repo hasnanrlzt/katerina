@@ -6,21 +6,57 @@ import People from "@/assets/images/people.svg";
 import "@/libs/thousands"
 import { ContentPopular, ContentNewest } from "@/components/Packages";
 import { OpenModal } from "@/components/Modal";
+import { getFilteredPackagesByCityAndCategory } from "@/components/Packages/actions";
+import { TPackage } from "@/components/Packages/types";
+import { Metadata, ResolvingMetadata } from "next";
 
 type Request = {
   params: Promise<{
     categorySlug: string;
   }>;
+  searchParams: Promise<{
+    citySlug?: string;
+  }>;
 };
 
-export default async function PageCategoryDetails({
+export async function generateMetadata({ params }: Request, parent: ResolvingMetadata): Promise<Metadata> {
+  const Categories: { data: TCategory } = await getCategoryDetails(
+    (await params).categorySlug
+  );
+  return {
+    title: `Category ${Categories.data.name}`
+  }
+}
+
+async function PageCategoryDetails({
   params,
-}: {
-  params: Promise<{ categorySlug: string }>;
-}) {
+  searchParams,
+}: Request) {
+
   const { categorySlug } = await params;
+  const { citySlug } = await searchParams;
 
   const { data } = await getCategoryDetails(categorySlug);
+
+  if (!data) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        Category not found
+      </div>
+    );
+  }
+
+  let cateringPackages: TPackage[] = data.catering_packages ?? [];
+
+  if (citySlug) {
+    const filtered = await getFilteredPackagesByCityAndCategory(
+      citySlug,
+      categorySlug
+    );
+
+    cateringPackages = filtered;
+  }
+
 
   if (!data) {
     return (
@@ -44,11 +80,10 @@ export default async function PageCategoryDetails({
             <figure className="relative w-25 h-30 rounded-2xl overflow-hidden">
               <Image
                 fill
-                className="w-full h-full object-cover object-center"
                 src={`${process.env.NEXT_PUBLIC_HOST_API}/storage/${data.photo}`}
                 alt={data.name}
-                sizes="(max-width: 768px) 100vw"
-                priority
+                className="object-cover object-center"
+                sizes="(max-width:768px)100vw"
               />
             </figure>
             <span className="flex flex-col gap-y-3">
@@ -71,24 +106,40 @@ export default async function PageCategoryDetails({
 
       <section className="relative">
         <h2 className="font-semibold mb-4 px-4">Most People Love It</h2>
-        <ContentPopular
+        {/* <ContentPopular
           data={data.catering_packages.filter(
             (item: any) => item.is_popular == 1
           )}
+        /> */}
+        <ContentNewest
+          data={cateringPackages}
         />
       </section>
 
       <section className="relative">
         <h2 className="font-semibold mb-4 px-4">Fresh From Kitchen</h2>
-        <ContentNewest data={data.catering_packages} />
+        {/* <ContentNewest data={data.catering_packages} /> */}
+        <ContentNewest
+          data={cateringPackages}
+        />
       </section>
 
       <div className="sticky bottom-4 mt-36 px-4 z-50 flex justify-center">
-        <OpenModal queries={{ categorySlug: (await params).categorySlug }} modal="filter-category"
+        {/* <OpenModal queries={{ categorySlug: (await params).categorySlug }} modal="filter-category"
           modalPosition="bottom" className="bg-white border border-gray1 shadow-[0px_12px_30px_0px_#07041517] px-3 py-2 font-semibold text-sm rounded-full">
+          See Filters
+        </OpenModal> */}
+        <OpenModal
+          queries={{ categorySlug }}
+          modal="filter-category"
+          modalPosition="bottom"
+          className="bg-white border border-gray1 shadow-[0px_12px_30px_0px_#07041517] px-3 py-2 font-semibold text-sm rounded-full"
+        >
           See Filters
         </OpenModal>
       </div>
     </>
   )
 }
+
+export default PageCategoryDetails;
