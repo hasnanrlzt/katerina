@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "@/assets/css/index.css";
 import "./globals.css";
+import "@/libs/thousands"
 
 export const metadata: Metadata = {
   title: {
