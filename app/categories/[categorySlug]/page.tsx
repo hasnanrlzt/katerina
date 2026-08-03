@@ -32,10 +32,8 @@ async function PageCategoryDetails({
   params,
   searchParams,
 }: Request) {
-
   const { categorySlug } = await params;
   const { citySlug } = await searchParams;
-
   const { data } = await getCategoryDetails(categorySlug);
 
   if (!data) {
@@ -53,7 +51,6 @@ async function PageCategoryDetails({
       citySlug,
       categorySlug
     );
-
     cateringPackages = filtered;
   }
 
@@ -65,9 +62,7 @@ async function PageCategoryDetails({
       </div>
     );
   }
-
   console.log("CATEGORY:", data);
-
   return (
     <>
       <ComposeHeader />

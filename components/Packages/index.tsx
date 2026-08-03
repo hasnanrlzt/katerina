@@ -14,65 +14,78 @@ type Props = {
 export function ContentPopular(
   { data }: { data: TPackage[] }
 ) {
-  if (data.length === 0) return "Data not found"
+  if (data.length === 0) return "Data not found";
 
   return (
     <Slider
       spaceBetween={20}
-      swiperClassName="!h-[260px] !px-4 "
+      swiperClassName="!h-[260px] !px-4"
       swiperSlideClassName="!w-[240px] !px-2"
     >
       {
-        data.map(item => (
-          <div
-            key={item.id}
-            className="h-full rounded-3xl overflow-hidden relative border"
-          >
-            <figure className="w-full h-full absolute">
-              <Image
-                fill
-                src={`${process.env.NEXT_PUBLIC_HOST_API}/storage/${item.thumbnail}`}
-                alt={item.name}
-                className="object-cover object-center"
-                sizes="64px"
+        data.map((item) => {
+          const lowestTier = item.tiers.length > 0
+            ? item.tiers.reduce((min, current) =>
+                current.price < min.price ? current : min
+              )
+            : null;
+
+          return (
+            <div
+              key={item.id}
+              className="h-full rounded-3xl overflow-hidden relative border"
+            >
+              <figure className="w-full h-full absolute">
+                <Image
+                  fill
+                  src={`${process.env.NEXT_PUBLIC_HOST_API}/storage/${item.thumbnail}`}
+                  alt={item.name}
+                  className="object-cover object-center"
+                  sizes="64px"
+                />
+              </figure>
+
+              <div className="absolute left-2 bottom-2 right-2 flex flex-col bg-white rounded-2xl p-3">
+                <span className="font-semibold">
+                  {item.name}
+                </span>
+
+                <span className="flex gap-x-3">
+                  <span className="flex gap-x-1">
+                    <span className="text-color2">
+                      <Notes />
+                    </span>
+                    <span className="text-gray2">
+                      {item.category.name}
+                    </span>
+                  </span>
+
+                  <span className="flex gap-x-1">
+                    <span className="text-color2">
+                      <People />
+                    </span>
+                    <span className="text-gray2">
+                      {lowestTier?.quantity || 0}
+                    </span>
+                  </span>
+                </span>
+
+                {lowestTier && (
+                  <span className="text-sm font-semibold">
+                    Rp {lowestTier.price}
+                  </span>
+                )}
+              </div>
+              <Link
+                href={`/packages/${item.slug}`}
+                className="absolute inset-0"
               />
-            </figure>
-
-            <div className="absolute left-2 bottom-2 right-2 flex flex-col bg-white rounded-2xl p-3">
-              <span className="font-semibold">
-                {item.name}
-              </span>
-
-              <span className="flex gap-x-3">
-                <span className="flex gap-x-1">
-                  <span className="text-color2">
-                    <Notes />
-                  </span>
-                  <span className="text-gray2">
-                    Healthy
-                  </span>
-                </span>
-
-                <span className="flex gap-x-1">
-                  <span className="text-color2">
-                    <People />
-                  </span>
-                  <span className="text-gray2">
-                    125
-                  </span>
-                </span>
-              </span>
             </div>
-
-            <Link
-              href={`/packages/${item.slug}`}
-              className="absolute inset-0"
-            />
-          </div>
-        ))
+          );
+        })
       }
     </Slider>
-  )
+  );
 }
 
 export function ContentNewest(
@@ -92,7 +105,7 @@ export function ContentNewest(
         return (
           <div
             key={item.id}
-            className="flex gap-x-3"
+            className="flex gap-x-3 relative"
           >
             <figure
               className="w-30 h-40 flex-none rounded-2xl overflow-hidden relative"
@@ -135,6 +148,10 @@ export function ContentNewest(
                 <span className="text-gray2">{item.city.name}</span>
               </span>
             </span>
+            <Link
+              href={`/packages/${item.slug}`}
+              className="absolute inset-0"
+            />
           </div>
         )
       })
