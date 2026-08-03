@@ -12,6 +12,7 @@ import Truck from "@/assets/images/truck.svg";
 import BadgeCheckmark from "@/assets/images/badge-checkmark.svg";
 import { ContentBonus } from '@/components/Bonuses';
 import { ContentTestimonial } from '@/components/Testimonials';
+import Link from 'next/link';
 
 type Request = {
   params: Promise<{
@@ -242,9 +243,44 @@ async function PackageDetailPage({ params }: Request) {
             <span className="text-sm text-gray2">Sejak tahun {cateringPackage.data.kitchen.year}</span>
           </span>
           <span className="mx-auto"></span>
-          
+
         </span>
       </section>
+
+      <div className="sticky bottom-4 px-4 z-50 mt-8">
+        <div
+          className="rounded-full flex justify-between gap-x-3 bg-white shadow-[0px_12px_30px_0px_#07041517] p-3 pl-6"
+        >
+          <span className="flex flex-col">
+            <span className="font-semibold text-xl">
+              Rp {(currentTier?.price || 0).toLocaleString("id-ID")}
+            </span>
+
+            <span className="text-gray2 text-sm">
+              {`${currentTier?.duration || 0} day${(currentTier?.duration || 0) > 1 ? "s" : ""}`},
+              {" "}
+              {currentTier?.quantity || 0} people
+            </span>
+          </span>
+
+          {
+            currentTier ? (
+              <Link
+                href={`/package/${packageSlug}/tiers`}
+                className="bg-color1 rounded-full flex items-center justify-center text-white px-5"
+              >
+                Booking Now
+              </Link>
+            ) : (
+              <span
+                className="bg-gray-1 rounded-full flex items-center justify-center text-gray-200 px-5 cursor-not-allowed"
+              >
+                Booking Now
+              </span>
+            )
+          }
+        </div>
+      </div>
     </>
   );
 }
