@@ -9,6 +9,7 @@
     "start": "dotenv -e .env -- next start"
   },
   "dependencies": {
+    "@uidotdev/usehooks": "^2.4.1",
     "next": "16.2.10",
     "numeral": "^2.0.6",
     "postcss": "^8.5.16",

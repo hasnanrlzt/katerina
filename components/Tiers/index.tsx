@@ -8,7 +8,7 @@ import Link from 'next/link';
 export function ContentTier({ packageSlug, data }: {packageSlug: string, data: TTier }) {
     return (
         <>
-            <div className="flex flex-col gap-y-3 h-full p-4 rounded-3xl relative border border-gray-300">
+            <div className="flex flex-col gap-y-3 h-full p-4 rounded-3xl relative border border-gray-300 bg-white">
                 <span className="flex gap-x-2 items-center">
                     <figure className="w-25 h-20 relative rounded-2xl overflow-hidden">
                         <Image
@@ -36,7 +36,7 @@ export function ContentTier({ packageSlug, data }: {packageSlug: string, data: T
                                     <span className="text-color3">
                                         <BadgeCheckmark />
                                     </span>
-                                    <span className="font-semibold">{benefit.name}l</span>
+                                    <span className="font-semibold">{benefit.name}</span>
                                 </li>
                             )
                         })
@@ -68,7 +68,7 @@ export function ContentTier({ packageSlug, data }: {packageSlug: string, data: T
 
                 <hr className='border border-gray-200'/>
                 <Link 
-                href={`/packages/${packageSlug}/information?tier=${data.id}`}
+                href={`/packages/${packageSlug}/informations?tier=${data.id}`}
                 className="flex py-3 border border-gray1 rounded-full font-semibold justify-center hover:bg-color1 hover:text-white hover:border-transparent"
                 > Choose Package </Link>
 

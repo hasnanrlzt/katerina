@@ -5,27 +5,28 @@ import {
   TModalRegistered,
 } from "@/components/Modal";
 import ModalFilterCategories from "@/components/Categories/ModalFilterCategories";
+import ModalDetailTier from "@/components/Tiers/ModalDetailTier";
 
 type Request = {
   searchParams: Promise<{
     modal?: TModalRegistered;
     "modal-pos"?: TModalPosRegistered;
     categorySlug?: string;
+    packageSlug?: string;
+    tierId?: string;
     [key: string]: string | undefined;
   }>;
 };
 
 export default async function Page({ searchParams }: Request) {
   const params = await searchParams;
-
   if (!params.modal) {
     return null;
   }
 
   let modalPosition = "items-center";
 
-  let modalWrapper =
-    "bg-white rounded-2xl p-4 flex flex-col gap-y-5 max-w-sm relative z-20";
+  let modalWrapper = "rounded-2xl p-4 flex flex-col gap-y-5 max-w-sm w-full relative";
 
   if (params["modal-pos"] === "bottom") {
     modalPosition = "items-end";
@@ -43,8 +44,15 @@ export default async function Page({ searchParams }: Request) {
       >
         <div className={modalWrapper}>
           {params.modal === "filter-category" && (
-            <ModalFilterCategories 
+            <ModalFilterCategories
               categorySlug={params.categorySlug ?? ""}
+            />
+          )}
+
+          {params.modal === "tier" && (
+            <ModalDetailTier
+              packageSlug={params.packageSlug ?? ""}
+              tierId={params.tierId ?? ""}
             />
           )}
         </div>
