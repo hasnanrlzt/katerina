@@ -4,8 +4,6 @@ import { getPackageDetails } from "@/components/Packages/actions";
 import { TPackageDetails } from "@/components/Packages/types";
 import People from "@/assets/images/people.svg";
 import Notes from "@/assets/images/notes.svg";
-import ComposeHeaderTier from "./ComposeHeader";
-import { ContentTier } from "@/components/Tiers";
 import { OpenModal } from "@/components/Modal";
 import ComposeHeader from "./ComposeHeader";
 import Form from "./Form";

@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import CircleArrowDown from "@/assets/images/arrow-down.svg";
 import People from "@/assets/images/people.svg";
@@ -10,8 +10,7 @@ import Clock from "@/assets/images/clock.svg";
 import Truck from "@/assets/images/truck.svg";
 import Tax from "@/assets/images/tax.svg";
 import { TPackageDetails } from "@/components/Packages/types";
-import { useLocalStorage } from "@uidotdev/usehooks";
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { submitInformation } from "@/components/Packages/actions";
 import "@/libs/thousands"
 import { useRouter } from "next/navigation";
@@ -30,8 +29,16 @@ const initialState: {
     field: "",
 }
 
-function Form({data, tierId }: Props) {
-    const [checkout, checkoutSet] = useLocalStorage<{[key: string]: any}>("checkout", {})
+function Form({ data, tierId }: Props) {
+    const [checkout, checkoutSet] = useState<{ [key: string]: any }>({});
+    useEffect(() => {
+        const savedCheckout = localStorage.getItem("checkout");
+
+        if (savedCheckout) {
+            checkoutSet(JSON.parse(savedCheckout));
+        }
+    }, []);
+
     const router = useRouter()
     const currenTier = data.tiers.find(
         tier => String(tier.id) === tierId
@@ -40,20 +47,30 @@ function Form({data, tierId }: Props) {
     const tax = (currenTier?.price || 0) * 0.11
     const grandTotal = (currenTier?.price || 0) + tax
 
-    const [state, formAction] = useActionState( submitInformation, initialState);
+    const [state, formAction] = useActionState(submitInformation, initialState);
 
     useEffect(() => {
-        if(!!state.field && state.field !== ""){
+        console.log("STATE:", state);
+        if (!!state.field && state.field !== "") {
             const element = document.getElementById(state.field)!
             element.focus();
-        } else if (state.data){
-            checkoutSet(prev => ({
-                ...prev,
-                [state.data.slug] : {
-                    ...prev [state.data.slug],
-                    ...state.data
-                }
-            }))
+        } else if (state.data) {
+            checkoutSet(prev => {
+                const updated = {
+                    ...prev,
+                    [state.data.slug]: {
+                        ...prev[state.data.slug],
+                        ...state.data
+                    }
+                };
+
+                localStorage.setItem(
+                    "checkout",
+                    JSON.stringify(updated)
+                );
+
+                return updated;
+            });
             router.push(`/packages/${data.slug}/shipping?tier=${tierId}`)
         }
     }, [state])

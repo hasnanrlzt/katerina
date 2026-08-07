@@ -266,7 +266,7 @@ async function PackageDetailPage({ params }: Request) {
           {
             currentTier ? (
               <Link
-                href={`/package/${packageSlug}/tiers`}
+                href={`/packages/${packageSlug}/tiers`}
                 className="bg-color1 rounded-full flex items-center justify-center text-white px-5"
               >
                 Booking Now

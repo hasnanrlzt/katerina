@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "@/assets/css/index.css";
 import "./globals.css";
 import "@/libs/thousands"
+import Toaster from "@/components/Tiers/Toaster";
 
 export const metadata: Metadata = {
   title: {
@@ -27,6 +28,7 @@ export default function RootLayout({
         {children}
         </main>
         {modal}
+        <Toaster/>
       </body>
     </html>
   );
