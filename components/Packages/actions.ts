@@ -1,5 +1,7 @@
 "use server";
 
+import { redirect } from "next/navigation";
+
 interface File {
     size: number;
     type: string;
@@ -214,7 +216,7 @@ export async function submitPayment(prevState: any, formData: FormData) {
     const phone = formData.get("phone");
     const proof = formData.get("proof") as File;
     const host = process.env.HOST_API;
-        console.log("HOST_API ACTION:", host);
+    console.log("HOST_API ACTION:", host);
 
     if (proof.size === 0) {
         return {
@@ -282,4 +284,64 @@ export async function checkBookingByTrxId(booking_trx_id: string, phone: string,
             message: "Server error"
         };
     }
+}
+
+export async function navigateOrdersByTrxId(
+    prevState: any,
+    formData: FormData
+) {
+    const phone = formData.get("phone") as string;
+    const booking_trx_id = formData.get("booking_trx_id") as string;
+    const host = process.env.HOST_API;
+
+    if (!phone) {
+        return {
+            message: "Please add your phone number",
+            field: "phone",
+        };
+    }
+
+    if (!booking_trx_id) {
+        return {
+            message: "Please add your booking number",
+            field: "booking_trx_id",
+        };
+    }
+
+    try {
+        const res = await fetch(
+            `${host}/api/check-booking`,
+            {
+                method: "POST",
+                body: formData,
+                cache: "no-store",
+            }
+        );
+        if (!res.ok) {
+            return {
+                message: "Booking or phone not found",
+                field: "toaster",
+            };
+        }
+        const result = await res.json();
+        if (!result.data) {
+            return {
+                message: "Booking or phone not found",
+                field: "toaster",
+            };
+        }
+        redirect(`/orders/${booking_trx_id}?phone=${phone}`);
+
+    } catch (error: any) {
+    if (error.message === "NEXT_REDIRECT") {
+        throw error;
+    }
+
+    console.error(error);
+
+    return {
+        message: "Something went wrong",
+        field: "toaster",
+    };
+}
 }
