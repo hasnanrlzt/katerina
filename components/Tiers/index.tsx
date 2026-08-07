@@ -4,8 +4,10 @@ import Clock from "@/assets/images/clock.svg";
 import BadgeCheckmark from "@/assets/images/badge-checkmark.svg";
 import Image from 'next/image';
 import Link from 'next/link';
+import { ReactNode } from 'react';
+import { RouterBack } from '../Modal';
 
-export function ContentTier({ packageSlug, data }: {packageSlug: string, data: TTier }) {
+export function ContentTier({ packageSlug, data, ctaIsBack, cta }: {packageSlug: string, data: TTier, ctaIsBack?: boolean, cta?: ReactNode }) {
     return (
         <>
             <div className="flex flex-col gap-y-3 h-full p-4 rounded-3xl relative border border-gray-300 bg-white">
@@ -67,10 +69,14 @@ export function ContentTier({ packageSlug, data }: {packageSlug: string, data: T
                 </span>
 
                 <hr className='border border-gray-200'/>
-                <Link 
-                href={`/packages/${packageSlug}/informations?tier=${data.id}`}
-                className="flex py-3 border border-gray1 rounded-full font-semibold justify-center hover:bg-color1 hover:text-white hover:border-transparent"
-                > Choose Package </Link>
+                {
+                    !!ctaIsBack && <RouterBack className="flex py-3 border border-gray1 rounded-full font-semibold justify-center hover:bg-color1 hover:text-white hover:border-transparent"
+                    >Close</RouterBack>
+                }
+                {
+                    !ctaIsBack && cta
+                }
+                
 
             </div>
         </>

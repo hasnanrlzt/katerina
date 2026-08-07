@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { ReactNode } from 'react'
 import { TPackageDetails } from '../Packages/types';
 import { getPackageDetails } from '../Packages/actions';
 import { ContentTier } from '.';
@@ -8,7 +8,7 @@ type Props = {
     tierId: string,
 }
 
-async function ModalDetailTier({packageSlug, tierId}: Props) {
+async function ModalDetailTier({packageSlug, tierId,}: Props) {
     const cateringPackage: { data: TPackageDetails | null } =
         await getPackageDetails(packageSlug);
 
@@ -23,6 +23,7 @@ async function ModalDetailTier({packageSlug, tierId}: Props) {
             <ContentTier 
                 data={currenTier} 
                 packageSlug={packageSlug}
+                ctaIsBack
             />
         </div>
     );

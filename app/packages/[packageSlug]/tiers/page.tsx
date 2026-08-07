@@ -6,6 +6,7 @@ import People from "@/assets/images/people.svg";
 import Notes from "@/assets/images/notes.svg";
 import ComposeHeaderTier from "./ComposeHeader";
 import { ContentTier } from "@/components/Tiers";
+import Link from "next/link";
 
 type Request = {
     params: Promise<{
@@ -111,6 +112,12 @@ async function PackageTiersPage({ params }: Request) {
                                     data={tier}
                                     key={tier.id}
                                     packageSlug={packageSlug}
+                                    cta={
+                                        <Link
+                href={`/packages/${packageSlug}/informations?tier=${tier.id}`}
+                className="flex py-3 border border-gray1 rounded-full font-semibold justify-center hover:bg-color1 hover:text-white hover:border-transparent"
+                > Choose Package </Link>
+                                    }
                                 />
                             )
                         })

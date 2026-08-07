@@ -286,6 +286,7 @@ export async function checkBookingByTrxId(booking_trx_id: string, phone: string,
     }
 }
 
+
 export async function navigateOrdersByTrxId(
     prevState: any,
     formData: FormData
@@ -336,9 +337,7 @@ export async function navigateOrdersByTrxId(
     if (error.message === "NEXT_REDIRECT") {
         throw error;
     }
-
     console.error(error);
-
     return {
         message: "Something went wrong",
         field: "toaster",

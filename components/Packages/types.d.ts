@@ -50,7 +50,7 @@ export type TBookingDetails = {
   delivery_time: string;
   quantity: number;
   duration: number;
-  isPaid: 0 | 1;
+  isPaid: 0 | 1 | null;
   proof: string;
   cateringPackage: TPackage;
   CateringTier: TTier;
