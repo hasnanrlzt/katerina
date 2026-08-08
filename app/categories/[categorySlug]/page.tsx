@@ -19,13 +19,30 @@ type Request = {
   }>;
 };
 
-export async function generateMetadata({ params }: Request, parent: ResolvingMetadata): Promise<Metadata> {
-  const Categories: { data: TCategory } = await getCategoryDetails(
-    (await params).categorySlug
-  );
-  return {
-    title: `Category ${Categories.data.name}`
-  }
+// export async function generateMetadata({ params }: Request, parent: ResolvingMetadata): Promise<Metadata> {
+//   const Categories: { data: TCategory } = await getCategoryDetails(
+//     (await params).categorySlug
+//   );
+//   return {
+//     title: `Category ${Categories.data.name}`
+//   }
+// }
+
+export async function generateMetadata(
+    { params }: Request,
+    parent: ResolvingMetadata
+): Promise<Metadata> {
+  console.log(params)
+    const { categorySlug } = await params;
+    
+
+    const Categories = await getCategoryDetails(categorySlug);
+    
+    return {
+        title: Categories.data
+            ? `Category ${Categories.data.name}`
+            : "Category",
+    };
 }
 
 async function PageCategoryDetails({

@@ -4,7 +4,7 @@ import Image from 'next/image'
 import React from 'react'
 import Form from './Form'
 
-export const metaData : Metadata = {
+export const metadata : Metadata = {
     
 }
 

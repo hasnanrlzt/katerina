@@ -13,9 +13,8 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "http",
-        hostname: "127.0.0.1",
-        port: "8000",
-        pathname: "/**",
+        hostname: "43.157.202.56",
+        port: "3002",
       },
     ],
     dangerouslyAllowLocalIP: true,

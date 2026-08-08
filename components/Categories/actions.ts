@@ -5,9 +5,11 @@ export async function getAllCategories(): Promise<{
     data: TCategory[];
     message: string;
 }> {
+    
     console.log("HOST_API:", process.env.HOST_API);
     try {
         const url = `${process.env.HOST_API}/api/categories`;
+        console.log(url)
         const res = await fetch(url, {
             method: "GET",
             cache: "no-store",
@@ -33,6 +35,7 @@ export async function getAllCategories(): Promise<{
 }
 
 export async function getCategoryDetails(categorySlug: string) {
+    
     try {
         const url = `${process.env.HOST_API}/api/category/${categorySlug}`;
         const res = await fetch(url, {
