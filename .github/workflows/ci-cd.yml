@@ -43,8 +43,8 @@ jobs:
 
       - name: Build
         env:
-          HOST_API: http://127.0.0.1:3003
-          NEXT_PUBLIC_HOST_API: http://127.0.0.1:3003
+          HOST_API: http://127.0.0.1:3002
+          NEXT_PUBLIC_HOST_API: http://127.0.0.1:3002
         run: npm run build
 
   deploy:
